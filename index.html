@@ -80,6 +80,22 @@ function selectIPA() {
     return;
   }
 
+  if (!file.name.toLowerCase().endsWith(".ipa")) {
+    info.textContent = "Қате: тек .ipa файлын таңда!";
+    return;
+  }
+
+  info.textContent = "Файл дайын: " + file.name +
+    " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+}
+  const file = document.getElementById("ipaFile").files[0];
+  const info = document.getElementById("fileInfo");
+
+  if (!file) {
+    info.textContent = "Алдымен IPA файлды таңда!";
+    return;
+  }
+
   info.textContent = "Таңдалды: " + file.name +
     " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
 }
