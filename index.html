@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171522">
+<title>EraSign</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111019;color:#f7f4ff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:650px;margin:auto;padding:24px 16px}.top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo{background:#33264b;color:#c4aaff;border-radius:16px;padding:13px;font-size:25px}
+.sub,.muted,.small{color:#aaa4b8;font-size:13px}.pill{margin-left:auto;color:#d5c2ff;border:1px solid #4d3c68;padding:6px 10px;border-radius:20px}
+h1{font-size:25px;margin:0}.panel{background:#1d1a29;border:1px solid #302b40;border-radius:20px;padding:18px;margin:14px 0}
+button{border:0;border-radius:13px;padding:14px;background:#a78bfa;color:#171020;font-weight:700;width:100%;font-size:15px}
+input{display:none}.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid #302b40}.meta{flex:1;min-width:0}.name{overflow-wrap:anywhere;font-weight:650}.small{margin-top:4px}.del{width:auto;background:#382532;color:#ffc1ce;padding:9px 12px}.empty{text-align:center;color:#aaa4b8;padding:18px 0;font-size:13px}.note{background:#292438;border:1px solid #4c3d65;border-radius:14px;padding:13px;color:#d9cfff;font-size:13px;line-height:1.5}
+</style></head><body><main>
+<div class="top"><div class="logo">✦</div><div><h1>EraSign</h1><div class="sub">IPA Manager · iPhone</div></div><div class="pill">v1.0</div></div>
+<section class="panel"><h2>Қосымшаларыңды басқар</h2><p class="muted">IPA файлдарыңды таңда және тізімін басқар.</p><button id="pick">＋ IPA таңдау</button><input id="ipa" type="file" accept=".ipa" multiple></section>
+<section class="panel"><b>IPA файлдары</b><div id="files" class="empty">Әзірге файл жоқ.</div></section>
+<div class="note">Бұл веб-нұсқа файл атауы мен көлемін көрсетіп, тізімді браузерде сақтайды. Ол IPA-ға қол қоймайды және iPhone-ға орнатпайды. Ол үшін жарамды сертификат пен арнайы қол қою құралы қажет.</div>
+</main><script>
+const input=document.getElementById('ipa'),root=document.getElementById('files');
+document.getElementById('pick').onclick=()=>input.click();
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
+let files=[];try{files=JSON.parse(localStorage.getItem('erasign-files')||'[]')}catch(e){}
+function draw(){root.innerHTML='';if(!files.length){root.className='empty';root.textContent='Әзірге файл жоқ.';return}root.className='';files.forEach((f,i)=>{const row=document.createElement('div');row.className='item';const meta=document.createElement('div');meta.className='meta';const name=document.createElement('div');name.className='name';name.textContent=f.name;const size=document.createElement('div');size.className='small';size.textContent=f.size;meta.append(name,size);const del=document.createElement('button');del.className='del';del.textContent='Өшіру';del.onclick=()=>{files.splice(i,1);save()};row.append(meta,del);root.append(row)})}
+function save(){localStorage.setItem('erasign-files',JSON.stringify(files));draw()}
+input.onchange=()=>{[...input.files].forEach(f=>files.push({name:f.name,size:fmt(f.size)}));save();input.value=''};draw();
+</script></body></html>
